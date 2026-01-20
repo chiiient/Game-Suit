@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Suit Modern</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Mode Selection Screen -->
+        <div id="modeSelection" class="mode-selection">
+            <div class="header">
+                <h1>⚡ Game Suit ⚡</h1>
+                <p class="subtitle">Pilih Mode Permainan</p>
+            </div>
+            
+            <div class="mode-cards">
+                <div class="mode-card" onclick="selectMode('computer')">
+                    <div class="mode-icon">🤖</div>
+                    <h3>VS Komputer</h3>
+                    <p>Bermain melawan AI</p>
+                </div>
+                
+                <div class="mode-card" onclick="selectMode('player')">
+                    <div class="mode-icon">👥</div>
+                    <h3>2 Pemain</h3>
+                    <p>Bermain dengan teman</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="game-screen" style="display: none;">
+            <!-- Header -->
+            <div class="header">
+                <h1>⚡ Game Suit ⚡</h1>
+                <p class="subtitle" id="gameMode">Mode: VS Komputer</p>
+            </div>
+
+            <!-- Score Board -->
+            <div class="scoreboard">
+                <div class="score-card player1">
+                    <p class="score-label" id="player1Label">Player 1</p>
+                    <p class="score-value" id="player1Score">0</p>
+                </div>
+                <div class="score-card player2">
+                    <p class="score-label" id="player2Label">Komputer</p>
+                    <p class="score-value" id="player2Score">0</p>
+                </div>
+            </div>
+
+            <!-- Game Arena -->
+            <div class="game-arena">
+                <!-- Turn Indicator for 2 Player Mode -->
+                <div id="turnIndicator" class="turn-indicator" style="display: none;">
+                    <p id="turnText">Giliran Player 1</p>
+                </div>
+
+                <div class="choices-display">
+                    <!-- Player 1 Choice -->
+                    <div class="choice-display">
+                        <p class="choice-title" id="choice1Title">Pilihan Anda</p>
+                        <div class="choice-box empty" id="player1ChoiceBox">
+                            <div class="empty-choice">?</div>
+                        </div>
+                    </div>
+
+                    <!-- Player 2 Choice -->
+                    <div class="choice-display">
+                        <p class="choice-title" id="choice2Title">Pilihan Komputer</p>
+                        <div class="choice-box empty" id="player2ChoiceBox">
+                            <div class="empty-choice">?</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hidden Choice Indicator -->
+                <div id="hiddenIndicator" class="hidden-indicator" style="display: none;">
+                    <div class="hidden-box">
+                        <svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                        <p>Player 1 sudah memilih!</p>
+                        <p class="small">Giliran Player 2 sekarang</p>
+                    </div>
+                </div>
+
+                <!-- Result -->
+                <div class="result-container" id="resultContainer" style="display: none;">
+                    <div class="result-box">
+                        <p id="resultText"></p>
+                    </div>
+                </div>
+
+                <!-- Choice Buttons -->
+                <div class="button-grid" id="buttonGrid">
+                    <button class="choice-btn batu" onclick="makeChoice('batu')">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"></path>
+                            <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"></path>
+                            <path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"></path>
+                            <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path>
+                        </svg>
+                        <p class="btn-text">Batu</p>
+                    </button>
+
+                    <button class="choice-btn gunting" onclick="makeChoice('gunting')">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="6" cy="6" r="3"></circle>
+                            <circle cx="6" cy="18" r="3"></circle>
+                            <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+                            <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+                            <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+                        </svg>
+                        <p class="btn-text">Gunting</p>
+                    </button>
+
+                    <button class="choice-btn kertas" onclick="makeChoice('kertas')">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        <p class="btn-text">Kertas</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="action-btn" onclick="resetGame()">🔄 Main Lagi</button>
+                <button class="action-btn secondary" onclick="backToMenu()">🏠 Menu Utama</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d1810 50%, #1a1a1a 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 50%, rgba(255, 138, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(255, 94, 0, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.container {
+    max-width: 1000px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.header h1 {
+    font-size: 3.5rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, #ff8a00, #ff5e00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 30px rgba(255, 138, 0, 0.3);
+    margin-bottom: 10px;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { filter: drop-shadow(0 0 10px rgba(255, 138, 0, 0.5)); }
+    to { filter: drop-shadow(0 0 20px rgba(255, 138, 0, 0.8)); }
+}
+
+.subtitle {
+    color: rgba(255, 138, 0, 0.9);
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+/* Mode Selection */
+.mode-selection {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.mode-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.mode-card {
+    background: linear-gradient(135deg, rgba(255, 138, 0, 0.1), rgba(255, 94, 0, 0.05));
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 138, 0, 0.3);
+    border-radius: 25px;
+    padding: 50px 30px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.mode-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 138, 0, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.mode-card:hover::before {
+    left: 100%;
+}
+
+.mode-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    border-color: rgba(255, 138, 0, 0.6);
+    box-shadow: 0 20px 40px rgba(255, 138, 0, 0.3);
+}
+
+.mode-icon {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.mode-card h3 {
+    color: #ff8a00;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.mode-card p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1rem;
+}
+
+/* Scoreboard */
+.scoreboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.score-card {
+    background: linear-gradient(135deg, rgba(255, 138, 0, 0.1), rgba(255, 94, 0, 0.05));
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 138, 0, 0.3);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.score-card:hover {
+    transform: scale(1.05);
+    border-color: rgba(255, 138, 0, 0.5);
+}
+
+.score-label {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.score-value {
+    font-size: 3.5rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, #ff8a00, #ff5e00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Game Arena */
+.game-arena {
+    background: linear-gradient(135deg, rgba(255, 138, 0, 0.05), rgba(255, 94, 0, 0.02));
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 138, 0, 0.3);
+    border-radius: 30px;
+    padding: 40px;
+    margin-bottom: 30px;
+}
+
+/* Turn Indicator */
+.turn-indicator {
+    text-align: center;
+    margin-bottom: 30px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+#turnText {
+    color: #ff8a00;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 138, 0, 0.5);
+}
+
+/* Hidden Indicator */
+.hidden-indicator {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.hidden-box {
+    background: linear-gradient(135deg, rgba(255, 138, 0, 0.1), rgba(255, 94, 0, 0.05));
+    border: 2px dashed rgba(255, 138, 0, 0.4);
+    border-radius: 20px;
+    padding: 40px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.lock-icon {
+    width: 80px;
+    height: 80px;
+    color: #ff8a00;
+    margin: 0 auto 20px;
+    display: block;
+}
+
+.hidden-box p {
+    color: #ff8a00;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.hidden-box .small {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: normal;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* Choices Display */
+.choices-display {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.choice-display {
+    text-align: center;
+}
+
+.choice-title {
+    color: #ff8a00;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(255, 138, 0, 0.3);
+}
+
+.choice-box {
+    background: linear-gradient(135deg, #ff8a00, #ff5e00);
+    border-radius: 20px;
+    padding: 40px;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(255, 138, 0, 0.3);
+}
+
+.choice-box:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 40px rgba(255, 138, 0, 0.5);
+}
+
+.choice-box.empty {
+    background: linear-gradient(135deg, rgba(255, 138, 0, 0.1), rgba(255, 94, 0, 0.05));
+    border: 2px dashed rgba(255, 138, 0, 0.3);
+    box-shadow: none;
+}
+
+.choice-box.hidden {
+    background: linear-gradient(135deg, rgba(50, 50, 50, 0.5), rgba(30, 30, 30, 0.5));
+    border: 2px solid rgba(255, 138, 0, 0.2);
+}
+
+.empty-choice {
+    color: rgba(255, 138, 0, 0.5);
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+.choice-box svg {
+    width: 100px;
+    height: 100px;
+    color: white;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+}
+
+.choice-name {
+    color: white;
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.choice-box.animating {
+    animation: pulse 0.5s infinite;
+}
+
+/* Result */
+.result-container {
+    text-align: center;
+    margin-bottom: 30px;
+    min-height: 60px;
+}
+
+.result-box {
+    background: linear-gradient(135deg, rgba(255, 138, 0, 0.2), rgba(255, 94, 0, 0.1));
+    backdrop-filter: blur(5px);
+    border: 2px solid rgba(255, 138, 0, 0.4);
+    border-radius: 15px;
+    padding: 20px 40px;
+    display: inline-block;
+    animation: resultPop 0.5s ease-out;
+}
+
+@keyframes resultPop {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+#resultText {
+    font-size: 2rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, #ff8a00, #ff5e00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Button Grid */
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.choice-btn {
+    background: linear-gradient(135deg, #ff8a00, #ff5e00);
+    border: 2px solid rgba(255, 138, 0, 0.5);
+    border-radius: 20px;
+    padding: 30px 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(255, 138, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.choice-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.choice-btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.choice-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 12px 30px rgba(255, 138, 0, 0.5);
+    border-color: rgba(255, 138, 0, 0.8);
+}
+
+.choice-btn:active {
+    transform: translateY(-2px) scale(1.02);
+}
+
+.choice-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.choice-btn .icon {
+    width: 70px;
+    height: 70px;
+    color: white;
+    margin: 0 auto 15px;
+    display: block;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    position: relative;
+    z-index: 1;
+}
+
+.choice-btn:hover .icon {
+    transform: scale(1.15) rotate(5deg);
+}
+
+.btn-text {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 1;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.action-btn {
+    background: linear-gradient(135deg, #ff8a00, #ff5e00);
+    border: 2px solid rgba(255, 138, 0, 0.5);
+    color: white;
+    padding: 15px 35px;
+    border-radius: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(255, 138, 0, 0.3);
+}
+
+.action-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 138, 0, 0.5);
+}
+
+.action-btn.secondary {
+    background: linear-gradient(135deg, rgba(255, 138, 0, 0.2), rgba(255, 94, 0, 0.1));
+    border-color: rgba(255, 138, 0, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2.5rem;
+    }
+    
+    .mode-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .choices-display {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .button-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .choice-box {
+        padding: 30px;
+        min-height: 150px;
+    }
+    
+    .choice-box svg {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+}
+</style>
+
+<script>
+let gameMode = null; // 'computer' or 'player'
+let player1Score = 0;
+let player2Score = 0;
+let isAnimating = false;
+let currentTurn = 1; // For 2-player mode
+let player1Choice = null;
+let player2Choice = null;
+
+const choices = ['batu', 'gunting', 'kertas'];
+
+const choiceIcons = {
+    batu: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"></path>
+        <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"></path>
+        <path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"></path>
+        <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path>
+    </svg>`,
+    gunting: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="6" cy="6" r="3"></circle>
+        <circle cx="6" cy="18" r="3"></circle>
+        <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+        <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+        <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+    </svg>`,
+    kertas: `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="16" y1="13" x2="8" y2="13"></line>
+        <line x1="16" y1="17" x2="8" y2="17"></line>
+        <polyline points="10 9 9 9 8 9"></polyline>
+    </svg>`
+};
+
+function selectMode(mode) {
+    gameMode = mode;
+    document.getElementById('modeSelection').style.display = 'none';
+    document.getElementById('gameScreen').style.display = 'block';
+    
+    if (mode === 'computer') {
+        document.getElementById('gameMode').textContent = 'Mode: VS Komputer 🤖';
+        document.getElementById('player1Label').textContent = 'Anda';
+        document.getElementById('player2Label').textContent = 'Komputer';
+        document.getElementById('choice1Title').textContent = 'Pilihan Anda';
+        document.getElementById('choice2Title').textContent = 'Pilihan Komputer';
+    } else {
+        document.getElementById('gameMode').textContent = 'Mode: 2 Pemain 👥';
+        document.getElementById('player1Label').textContent = 'Player 1';
+        document.getElementById('player2Label').textContent = 'Player 2';
+        document.getElementById('choice1Title').textContent = 'Player 1';
+        document.getElementById('choice2Title').textContent = 'Player 2';
+        document.getElementById('turnIndicator').style.display = 'block';
+        updateTurnIndicator();
+    }
+}
+
+function updateTurnIndicator() {
+    const turnText = document.getElementById('turnText');
+    if (currentTurn === 1) {
+        turnText.textContent = '🎮 Giliran Player 1 - Pilih sekarang!';
+    } else {
+        turnText.textContent = '🎮 Giliran Player 2 - Pilih sekarang!';
+    }
+}
+
+function makeChoice(choice) {
+    if (isAnimating) return;
+    
+    if (gameMode === 'computer') {
+        playVsComputer(choice);
+    } else {
+        playVsPlayer(choice);
+    }
+}
+
+function playVsComputer(playerChoice) {
+    isAnimating = true;
+    disableButtons();
+    
+    // Tampilkan pilihan pemain
+    displayChoice('player1', playerChoice);
+    
+    // Animasi pilihan komputer
+    let count = 0;
+    const interval = setInterval(() => {
+        const randomChoice = choices[Math.floor(Math.random() * 3)];
+        displayChoice('player2', randomChoice);
+        count++;
+        
+        if (count > 10) {
+            clearInterval(interval);
+            const computerChoice = choices[Math.floor(Math.random() * 3)];
+            displayChoice('player2', computerChoice);
+            
+            // Tentukan pemenang
+            const result = getWinner(playerChoice, computerChoice, 'computer');
+            displayResult(result);
+            
+            setTimeout(() => {
+                isAnimating = false;
+                enableButtons();
+            }, 2000);
+        }
+    }, 100);
+}
+
+function playVsPlayer(choice) {
+    if (currentTurn === 1) {
+        // Player 1 memilih
+        player1Choice = choice;
+        
+        // Sembunyikan pilihan player 1
+        const box = document.getElementById('player1ChoiceBox');
+        box.innerHTML = `
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <p class="choice-name">Tersembunyi</p>
+        `;
+        box.className = 'choice-box hidden';
+        
+        // Tampilkan indikator tersembunyi
+        document.getElementById('hiddenIndicator').style.display = 'block';
+        
+        // Ganti giliran ke player 2
+        currentTurn = 2;
+        updateTurnIndicator();
+        
+    } else {
+        // Player 2 memilih
+        player2Choice = choice;
+        
+        // Sembunyikan indikator
+        document.getElementById('hiddenIndicator').style.display = 'none';
+        
+        // Tampilkan kedua pilihan
+        displayChoice('player1', player1Choice);
+        displayChoice('player2', player2Choice);
+        
+        // Tentukan pemenang
+        const result = getWinner(player1Choice, player2Choice, 'player');
+        displayResult(result);
+        
+        // Reset untuk ronde berikutnya
+        setTimeout(() => {
+            currentTurn = 1;
+            player1Choice = null;
+            player2Choice = null;
+            updateTurnIndicator();
+        }, 3000);
+    }
+}
+
+function displayChoice(player, choice) {
+    const boxId = player === 'player1' ? 'player1ChoiceBox' : 'player2ChoiceBox';
+    const box = document.getElementById(boxId);
+    
+    box.innerHTML = `
+        ${choiceIcons[choice]}
+        <p class="choice-name">${choice}</p>
+    `;
+    box.className = `choice-box ${choice}`;
+    
+    if (player === 'player2' && isAnimating && gameMode === 'computer') {
+        box.classList.add('animating');
+    }
+}
+
+function getWinner(choice1, choice2, mode) {
+    if (choice1 === choice2) {
+        return 'Seri! 🤝';
+    }
+    
+    const winConditions = {
+        batu: 'gunting',
+        gunting: 'kertas',
+        kertas: 'batu'
+    };
+    
+    if (winConditions[choice1] === choice2) {
+        player1Score++;
+        document.getElementById('player1Score').textContent = player1Score;
+        
+        if (mode === 'computer') {
+            return 'Anda Menang! 🎉';
+        } else {
+            return 'Player 1 Menang! 🎉';
+        }
+    } else {
+        player2Score++;
+        document.getElementById('player2Score').textContent = player2Score;
+        
+        if (mode === 'computer') {
+            return 'Komputer Menang! 🤖';
+        } else {
+            return 'Player 2 Menang! 🎉';
+        }
+    }
+}
+
+function displayResult(result) {
+    const resultContainer = document.getElementById('resultContainer');
+    const resultText = document.getElementById('resultText');
+    
+    resultText.textContent = result;
+    resultContainer.style.display = 'block';
+}
+
+function disableButtons() {
+    const buttons = document.querySelectorAll('.choice-btn');
+    buttons.forEach(btn => btn.disabled = true);
+}
+
+function enableButtons() {
+    const buttons = document.querySelectorAll('.choice-btn');
+    buttons.forEach(btn => btn.disabled = false);
+}
+
+function resetGame() {
+    player1Score = 0;
+    player2Score = 0;
+    currentTurn = 1;
+    player1Choice = null;
+    player2Choice = null;
+    
+    document.getElementById('player1Score').textContent = '0';
+    document.getElementById('player2Score').textContent = '0';
+    
+    document.getElementById('player1ChoiceBox').innerHTML = '<div class="empty-choice">?</div>';
+    document.getElementById('player1ChoiceBox').className = 'choice-box empty';
+    
+    document.getElementById('player2ChoiceBox').innerHTML = '<div class="empty-choice">?</div>';
+    document.getElementById('player2ChoiceBox').className = 'choice-box empty';
+    
+    document.getElementById('resultText').textContent = '';
+    document.getElementById('resultContainer').style.display = 'none';
+    document.getElementById('hiddenIndicator').style.display = 'none';
+    
+    if (gameMode === 'player') {
+        updateTurnIndicator();
+    }
+    
+    enableButtons();
+}
+
+function backToMenu() {
+    resetGame();
+    document.getElementById('gameScreen').style.display = 'none';
+    document.getElementById('modeSelection').style.display = 'block';
+    document.getElementById('turnIndicator').style.display = 'none';
+    gameMode = null;
+}
+</script>
